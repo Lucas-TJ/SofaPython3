@@ -12,6 +12,7 @@ set(HEADER_FILES
     ${CMAKE_CURRENT_SOURCE_DIR}/Binding_BaseComponent_doc.h
     ${CMAKE_CURRENT_SOURCE_DIR}/Binding_BaseCamera.h
     ${CMAKE_CURRENT_SOURCE_DIR}/Binding_BaseContext.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/Binding_BaseTrampoline.h
     ${CMAKE_CURRENT_SOURCE_DIR}/Binding_ContactListener.h
     ${CMAKE_CURRENT_SOURCE_DIR}/Binding_ContactListener_doc.h
     ${CMAKE_CURRENT_SOURCE_DIR}/Binding_Component.h

@@ -25,6 +25,8 @@
 #include <SofaPython3/Sofa/Core/Binding_Component.h>
 #include <string>
 
+#include <SofaPython3/Sofa/Core/Binding_BaseTrampoline.h>
+
 namespace sofapython3 {
 
 /**
@@ -38,7 +40,7 @@ public:
     void reinit() override {}
 };
 
-class Controller_Trampoline : public Controller, public BasetTrampoline
+class Controller_Trampoline : public Base_Trampoline<Controller>, public BasetTrampoline
 {
 public:
     SOFA_CLASS(Controller_Trampoline, Controller);
