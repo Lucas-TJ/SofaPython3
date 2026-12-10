@@ -20,12 +20,15 @@
 /// Neede to have automatic conversion from pybind types to stl container.
 #include <pybind11/stl.h>
 #include <pybind11/numpy.h>
+#include <iostream>
 
 #include <sofa/simulation/Simulation.h>
 #include <sofa/simulation/mechanicalvisitor/MechanicalComputeEnergyVisitor.h>
 #include <sofa/core/ComponentNameHelper.h>
 
 #include <sofa/core/objectmodel/BaseComponent.h>
+
+#include "sofa/simulation/SnapshotManager.h"
 using sofa::core::objectmodel::BaseComponent;
 
 #include <sofa/core/objectmodel/BaseData.h>
@@ -67,6 +70,8 @@ using sofapython3::PythonEnvironment;
 #include <SofaPython3/SpellingSuggestionHelper.h>
 
 using sofa::core::objectmodel::BaseObjectDescription;
+
+#include <SofaPython3/Sofa/Core/Binding_Snapshot.h>
 
 #include <queue>
 #include <sofa/core/objectmodel/Link.h>
@@ -660,6 +665,17 @@ void sendEvent(Node* self, py::object pyUserData, char* eventName)
     self->propagateEvent(sofa::core::execparams::defaultInstance(), &event);
 }
 
+void executeMemorySave(Node* self)
+{
+    self->getSnapshotManager().memorySave(self);
+}
+
+void executeMemoryLoad(Node* self)
+{
+    sofa::core::sptr<Node> groot(self);
+    self->getSnapshotManager().memoryLoad(groot);
+}
+
 py::object computeEnergy(Node* self)
 {
     sofa::simulation::mechanicalvisitor::MechanicalComputeEnergyVisitor energyVisitor(sofa::core::mechanicalparams::defaultInstance());
@@ -725,6 +741,8 @@ void moduleAddNode(py::module &m) {
     p.def("getMechanicalMapping", &getMechanicalMapping, sofapython3::doc::sofa::core::Node::getMechanicalMapping);
     p.def("sendEvent", &sendEvent, sofapython3::doc::sofa::core::Node::sendEvent);
     p.def("computeEnergy", &computeEnergy, sofapython3::doc::sofa::core::Node::computeEnergy);
+    p.def("executeMemorySave", &executeMemorySave);
+    p.def("executeMemoryLoad", &executeMemoryLoad);
 
     p.def("__enter__", [](py::object self)
     {
